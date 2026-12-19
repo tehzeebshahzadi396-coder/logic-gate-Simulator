@@ -1,0 +1,30 @@
+# 2-Bit Magnitude Comparator Netlist
+# Compares unsigned 2-bit numbers A = (A1 A0) and B = (B1 B0).
+# Outputs: GT (A > B), EQ (A == B), LT (A < B).
+
+INPUT A1 A0 B1 B0
+OUTPUT GT EQ LT
+WIRE nA1 nA0 nB1 nB0
+WIRE eq1 eq0
+WIRE gt_msb gt_lsb
+WIRE lt_msb lt_lsb
+
+GATE NOT g_nA1 A1 nA1
+GATE NOT g_nA0 A0 nA0
+GATE NOT g_nB1 B1 nB1
+GATE NOT g_nB0 B0 nB0
+
+# Bitwise equality
+GATE XNOR g_eq1 A1 B1 eq1
+GATE XNOR g_eq0 A0 B0 eq0
+GATE AND g_EQ eq1 eq0 EQ
+
+# Greater than: (A1 & ~B1) | (eq1 & A0 & ~B0)
+GATE AND g_gt_msb A1 nB1 gt_msb
+GATE AND g_gt_lsb eq1 A0 nB0 gt_lsb
+GATE OR g_GT gt_msb gt_lsb GT
+
+# Less than: (~A1 & B1) | (eq1 & ~A0 & B0)
+GATE AND g_lt_msb nA1 B1 lt_msb
+GATE AND g_lt_lsb eq1 nA0 B0 lt_lsb
+GATE OR g_LT lt_msb lt_lsb LT

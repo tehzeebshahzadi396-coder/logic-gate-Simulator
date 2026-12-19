@@ -1,0 +1,10 @@
+# SR Latch (Cross-Coupled NOR) Circuit Netlist
+# Q = NOR(R, Qn), Qn = NOR(S, Q)
+# NOTE: Contains a combinational feedback loop (sequential memory element).
+# The simulator intentionally detects this cycle via 3-color DFS and reports
+# CircuitInstabilityException so feedback oscillation is explained gracefully.
+
+INPUT S R
+OUTPUT Q Qn
+GATE NOR g_q R Qn Q
+GATE NOR g_qn S Q Qn

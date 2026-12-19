@@ -1,0 +1,12 @@
+# 2-to-4 Active-High Binary Decoder Netlist
+# Activates exactly one output Y0..Y3 matching binary input (A1 A0).
+
+INPUT A1 A0
+OUTPUT Y0 Y1 Y2 Y3
+WIRE nA1 nA0
+GATE NOT g_n1 A1 nA1
+GATE NOT g_n0 A0 nA0
+GATE AND g_y0 nA1 nA0 Y0
+GATE AND g_y1 nA1 A0 Y1
+GATE AND g_y2 A1 nA0 Y2
+GATE AND g_y3 A1 A0 Y3

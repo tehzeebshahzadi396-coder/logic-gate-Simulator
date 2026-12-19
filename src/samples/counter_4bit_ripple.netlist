@@ -1,0 +1,18 @@
+# 4-Bit Asynchronous (Ripple) Up Counter Netlist
+# Stage 0 toggles on the external CLK rising edge.
+# Each subsequent stage uses the previous stage's Qn output as its clock,
+# producing a ripple carry count from 0 (0000) to 15 (1111) when EN=1.
+
+INPUT EN CLK
+OUTPUT Q0 Q1 Q2 Q3
+WIRE Qn0 Qn1 Qn2 Qn3
+
+TFF ff0 EN CLK Q0 Qn0
+TFF ff1 EN Qn0 Q1 Qn1
+TFF ff2 EN Qn1 Q2 Qn2
+TFF ff3 EN Qn2 Q3 Qn3
+
+INIT ff0 0
+INIT ff1 0
+INIT ff2 0
+INIT ff3 0

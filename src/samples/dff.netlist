@@ -1,0 +1,9 @@
+# D Flip-Flop (Rising-Edge Triggered) Netlist
+# Captures input D onto Q on every rising clock edge (CLK: 0 -> 1).
+# Qn is always the complement of Q. Between edges, Q holds its stored bit.
+# Characteristic equation: Q_next = D
+
+INPUT D CLK
+OUTPUT Q Qn
+DFF ff1 D CLK Q Qn
+INIT ff1 0

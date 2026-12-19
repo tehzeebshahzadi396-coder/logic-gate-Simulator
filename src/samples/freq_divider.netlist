@@ -1,0 +1,14 @@
+# Frequency Divider (Divide-by-2 and Divide-by-4) Netlist
+# With EN=1:
+#   F_div2 toggles once per CLK rising edge (half the input frequency).
+#   F_div4 toggles once per F_div2 falling edge (one-quarter the input frequency).
+
+INPUT EN CLK
+OUTPUT F_div2 F_div4
+WIRE Qn0 Qn1
+
+TFF ff0 EN CLK F_div2 Qn0
+TFF ff1 EN Qn0 F_div4 Qn1
+
+INIT ff0 0
+INIT ff1 0

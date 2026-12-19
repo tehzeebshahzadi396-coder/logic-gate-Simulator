@@ -1,0 +1,12 @@
+# 3-Input Majority Voter Circuit Netlist
+# Outputs 1 when at least 2 of the 3 inputs (A, B, C) are 1.
+# Boolean equation: M = (A & B) | (B & C) | (A & C)
+
+INPUT A B C
+OUTPUT M
+WIRE ab bc ac
+
+GATE AND g_ab A B ab
+GATE AND g_bc B C bc
+GATE AND g_ac A C ac
+GATE OR  g_maj ab bc ac M

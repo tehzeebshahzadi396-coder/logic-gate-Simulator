@@ -1,0 +1,16 @@
+# 2-Bit Synchronous Up Counter Netlist
+# Both T flip-flops share CLK so outputs change simultaneously on each rising edge.
+# Set EN=1 to count 0 -> 1 -> 2 -> 3 -> 0; set EN=0 to hold the current count.
+# T0 = EN, T1 = EN AND Q0.
+
+INPUT EN CLK
+OUTPUT Q0 Q1
+WIRE Qn0 Qn1 t1
+
+GATE AND g_t1 EN Q0 t1
+
+TFF ff0 EN CLK Q0 Qn0
+TFF ff1 t1 CLK Q1 Qn1
+
+INIT ff0 0
+INIT ff1 0

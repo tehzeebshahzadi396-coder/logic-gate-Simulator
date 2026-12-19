@@ -1,0 +1,18 @@
+# 4-Bit Serial-In Parallel-Out (SIPO) Shift Register Netlist
+# Four cascaded D flip-flops sharing a common rising-edge clock (CLK).
+# On each rising edge, SI shifts into Q0 and Q0->Q1->Q2->Q3 advance together
+# thanks to the simulator's two-phase (sample-all then commit-all) update.
+
+INPUT SI CLK
+OUTPUT Q0 Q1 Q2 Q3
+WIRE Qn0 Qn1 Qn2 Qn3
+
+DFF ff0 SI CLK Q0 Qn0
+DFF ff1 Q0 CLK Q1 Qn1
+DFF ff2 Q1 CLK Q2 Qn2
+DFF ff3 Q2 CLK Q3 Qn3
+
+INIT ff0 0
+INIT ff1 0
+INIT ff2 0
+INIT ff3 0

@@ -1,0 +1,11 @@
+# JK Flip-Flop (Rising-Edge Triggered) Netlist
+# Universal flip-flop with no invalid input combination:
+#   J=0, K=0 -> Hold (Q)
+#   J=0, K=1 -> Reset (0)
+#   J=1, K=0 -> Set (1)
+#   J=1, K=1 -> Toggle (Q')
+
+INPUT J K CLK
+OUTPUT Q Qn
+JKFF ff1 J K CLK Q Qn
+INIT ff1 0

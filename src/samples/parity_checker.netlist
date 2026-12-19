@@ -1,0 +1,12 @@
+# 3-Bit Even Parity Checker Circuit Netlist
+# Evaluates a 3-bit word (A, B, C) for even parity.
+# ParityErr = 0 when the number of 1s is even (0 or 2).
+# ParityErr = 1 when the number of 1s is odd  (1 or 3).
+# Boolean equation: ParityErr = A ^ B ^ C
+
+INPUT A B C
+OUTPUT ParityErr
+WIRE axb
+
+GATE XOR g_ab  A   B axb
+GATE XOR g_out axb C ParityErr

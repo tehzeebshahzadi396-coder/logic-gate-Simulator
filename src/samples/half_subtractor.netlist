@@ -1,0 +1,9 @@
+# Half Subtractor Circuit Netlist
+# Diff = A ^ B, Borrow = (~A) & B
+
+INPUT A B
+OUTPUT Diff Borrow
+WIRE nA
+GATE NOT g_inv A nA
+GATE XOR g_diff A B Diff
+GATE AND g_borr nA B Borrow

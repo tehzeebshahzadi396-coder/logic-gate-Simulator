@@ -1,0 +1,14 @@
+# Full Subtractor Circuit Netlist
+# Diff = A ^ B ^ Bin
+# Bout = (~A & B) | (~(A ^ B) & Bin)
+
+INPUT A B Bin
+OUTPUT Diff Bout
+WIRE axb nA nAxb b1 b2
+GATE XOR g_axb A B axb
+GATE XOR g_diff axb Bin Diff
+GATE NOT g_nA A nA
+GATE NOT g_nAxb axb nAxb
+GATE AND g_b1 nA B b1
+GATE AND g_b2 nAxb Bin b2
+GATE OR g_bout b1 b2 Bout

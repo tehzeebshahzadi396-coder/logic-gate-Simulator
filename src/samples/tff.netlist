@@ -1,0 +1,8 @@
+# T Flip-Flop (Rising-Edge Triggered) Netlist
+# T = 0 holds current state; T = 1 toggles Q on every rising clock edge (CLK: 0 -> 1).
+# Characteristic equation: Q_next = T ^ Q
+
+INPUT T CLK
+OUTPUT Q Qn
+TFF ff1 T CLK Q Qn
+INIT ff1 0
